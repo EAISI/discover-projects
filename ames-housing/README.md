@@ -121,7 +121,7 @@ a. Impute numeric missing values in both the training and test sets using the me
 
 b1. Impute string missing values in both the training and test sets using the label `"other"`.
 
-b2. Alternatively, impute string missing values in both training and test sets using the mode (most frequent value) computed from the training set.
+b2. Preferably, impute string missing values in both training and test sets using the mode (most frequent value) computed from the training set.
 
 c. Concatenate the imputed numeric and string subsets from exercises (a.) and (b.2) into a combined training set and a combined test set.
 
@@ -131,6 +131,8 @@ d. Reduce memory usage by casting string type to category type data and numeric 
 > See Pandas' [astype()](https://pandas.pydata.org/docs/user_guide/categorical.html) method and [to_numeric()](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) function, or Polars' [cast()](https://docs.pola.rs/api/python/stable/reference/series/api/polars.Series.cast.html#polars.Series.cast) method for downcasting.
 
 # Exercise 5 - Explore the outcome variable (`SalePrice`) and how it correlates to feature variables
+
+Proceed with the imputed data from Exercise 4.
 
 ## Data Understanding (continued)
 
@@ -151,11 +153,11 @@ d. Investigate how `Neighborhood_full` (string) relates to the outcome variable 
 > [!TIP]
 > See Altair's [histogram](https://altair-viz.github.io/gallery/simple_histogram.html) and [boxplot](https://altair-viz.github.io/gallery/boxplot.html).
 
-## Data Preparation (continued)
-
 e. Assess the distribution of `SalePrice` in exercise 5b. What do you observe? How does this shape motivate choosing RMSLE over RMSE as your performance metric without having to create a log-transformed outcome variable?
 
-f. Assess the distribution of Gr Liv Area in exercise 5c. What do you observe? Identify and remove the extreme outliers. What does excluding these properties imply for the operational scope of your prediction model?
+## Data Preparation (continued)
+
+f. Assess the scatter of `SalesPrice` against `Gr Liv Area` in exercise 5c. What do you observe? Identify and remove the extreme outliers. What does excluding these properties imply for the operational scope of your prediction model?
 
 ## Data Understanding (continued)
 
@@ -193,8 +195,7 @@ a. Fit a Linear Regression model while considering the following steps:
 
   2. Expand your feature set by adding a string variable, such as `Neighborhood`.
 
-  3. Investigate the impact on model performance (RMSLE) when restricting the data to homes with a ground living area below 4,000 sq ft (i.e., `Gr Liv Area` < 4000).
-
+  3. Investigate the impact on model performance (RMSLE) when restricting the data to homes with a ground living area below 4,000 sq ft (i.e., `Gr Liv Area` < 4000) by using the imputed data from Exercise 4 and the scoped data from Exercise 5f in separate fits.
 
 > [!TIP]
 > See sklearn's [`LinearRegression()`](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html), [StandardScaler()](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html). Further, see articles on [Linear Models](https://scikit-learn.org/stable/modules/linear_model.html) and ['Sklearn Linear Regression: A Complete Guide with Examples' by DataCamp](https://www.datacamp.com/tutorial/sklearn-linear-regression).
@@ -213,7 +214,7 @@ c. Fit a Lasso regression model while considering the following steps:
 
   2. Expand your feature set by adding a string variable, such as `Neighborhood`.
 
-  3. Investigate the impact on model performance (RMSLE) when restricting the data to houses with a ground living area below 4,000 sq ft (i.e., `Gr Liv Area` < 4000).
+  3. Investigate the impact on model performance (RMSLE) when restricting the data to houses with a ground living area below 4,000 sq ft (i.e., `Gr Liv Area` < 4000) by using the imputed data from Exercise 4 and the scoped data from Exercise 5f in separate fits.
 
 > [!TIP] 
 > See sklearn's [LassoCV](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LassoCV.html) and [`OneHotEncoder()`](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html). Further, see article on [Lasso](https://scikit-learn.org/stable/modules/linear_model.html#lasso), .
@@ -224,7 +225,7 @@ d. Fit a kNN regression model while considering the following steps:
 
   2. Expand your feature set by adding a string variable, such as `Neighborhood`.
 
-  3. Investigate the impact on model performance (RMSLE) when restricting the data to houses with a ground living area below 4,000 sq ft (i.e., `Gr Liv Area` < 4000).
+  3. Investigate the impact on model performance (RMSLE) when restricting the data to houses with a ground living area below 4,000 sq ft (i.e., `Gr Liv Area` < 4000) by using the imputed data from Exercise 4 and the scoped data from Exercise 5f in separate fits.
 
 > [!TIP]
 > See sklearn's [GridSearchCV()](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html), [KNeighborsRegressor()](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsRegressor.html). Further, see article on [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html).
